@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Korea Bridge | 韓国ビジネスサポート</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #0d2b4e;
+      --blue: #1a4a8a;
+      --gold: #c9a84c;
+      --gold-light: #f0d080;
+      --white: #ffffff;
+      --gray-light: #f4f6f9;
+      --gray: #6b7280;
+      --text: #1a1a2e;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Helvetica Neue', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(13, 43, 78, 0.97);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+      height: 64px;
+    }
+
+    .nav-logo {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.05em;
+      text-decoration: none;
+    }
+
+    .nav-logo span { color: var(--white); }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: rgba(255,255,255,0.85);
+      text-decoration: none;
+      font-size: 0.88rem;
+      letter-spacing: 0.04em;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    .nav-cta {
+      background: var(--gold);
+      color: var(--navy) !important;
+      padding: 0.4rem 1.1rem;
+      border-radius: 20px;
+      font-weight: 700 !important;
+    }
+
+    /* ─── HERO ─── */
+    #hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--navy) 0%, #1a3a6a 60%, #0f4a8a 100%);
+      display: flex;
+      align-items: center;
+      padding: 100px 5% 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #hero::before {
+      content: '대한민국';
+      position: absolute;
+      right: -2%;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: clamp(6rem, 15vw, 14rem);
+      font-weight: 900;
+      color: rgba(255,255,255,0.04);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .hero-content { max-width: 680px; }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(201, 168, 76, 0.2);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      padding: 0.3rem 1rem;
+      border-radius: 20px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 4.5vw, 3.4rem);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.25;
+      margin-bottom: 1.4rem;
+    }
+
+    .hero-title em {
+      font-style: normal;
+      color: var(--gold);
+    }
+
+    .hero-sub {
+      font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+      color: rgba(255,255,255,0.75);
+      margin-bottom: 2.5rem;
+      max-width: 520px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--navy);
+      padding: 0.85rem 2rem;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(201,168,76,0.4);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(201,168,76,0.5);
+    }
+
+    .btn-outline {
+      border: 2px solid rgba(255,255,255,0.5);
+      color: var(--white);
+      padding: 0.85rem 2rem;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--white);
+      background: rgba(255,255,255,0.1);
+    }
+
+    /* ─── SECTIONS ─── */
+    section { padding: 90px 5%; }
+
+    .section-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 0.8rem;
+    }
+
+    .section-desc {
+      color: var(--gray);
+      font-size: 1rem;
+      max-width: 560px;
+      margin-bottom: 3rem;
+    }
+
+    /* ─── WHO ─── */
+    #who { background: var(--gray-light); }
+
+    .who-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.2rem;
+      max-width: 900px;
+    }
+
+    .who-card {
+      background: var(--white);
+      border-left: 4px solid var(--gold);
+      padding: 1.2rem 1.4rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.93rem;
+      color: var(--text);
+    }
+
+    .who-card strong {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--gray);
+      margin-bottom: 0.3rem;
+      letter-spacing: 0.06em;
+    }
+
+    /* ─── SERVICES ─── */
+    #services { background: var(--white); }
+
+    .services-tabs {
+      display: flex;
+      gap: 0;
+      margin-bottom: 3rem;
+      border-bottom: 2px solid #e5e7eb;
+    }
+
+    .tab-btn {
+      padding: 0.9rem 2.2rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--gray);
+      background: none;
+      border: none;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+      cursor: pointer;
+      transition: color 0.2s, border-color 0.2s;
+      letter-spacing: 0.04em;
+    }
+
+    .tab-btn.active {
+      color: var(--navy);
+      border-bottom-color: var(--gold);
+    }
+
+    .tab-content { display: none; }
+    .tab-content.active { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+
+    .service-card {
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 2rem 1.8rem;
+      transition: box-shadow 0.2s, transform 0.2s, border-color 0.2s;
+    }
+
+    .service-card:hover {
+      box-shadow: 0 8px 32px rgba(13,43,78,0.1);
+      transform: translateY(-3px);
+      border-color: var(--gold);
+    }
+
+    .service-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .service-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.7rem;
+    }
+
+    .service-card p {
+      font-size: 0.88rem;
+      color: var(--gray);
+      line-height: 1.7;
+    }
+
+    .service-tag {
+      display: inline-block;
+      background: var(--gray-light);
+      color: var(--navy);
+      font-size: 0.7rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 12px;
+      margin-top: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+    }
+
+    /* ─── FLOW ─── */
+    #flow { background: var(--navy); }
+
+    #flow .section-title { color: var(--white); }
+    #flow .section-desc { color: rgba(255,255,255,0.6); }
+    #flow .section-label { color: var(--gold); }
+
+    .flow-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0;
+      position: relative;
+      max-width: 960px;
+    }
+
+    .flow-step {
+      text-align: center;
+      padding: 2rem 1rem;
+      position: relative;
+    }
+
+    .flow-step:not(:last-child)::after {
+      content: '→';
+      position: absolute;
+      right: -0.5rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gold);
+      font-size: 1.4rem;
+    }
+
+    .flow-num {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: var(--navy);
+      font-weight: 900;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+    }
+
+    .flow-step h4 {
+      color: var(--white);
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    .flow-step p {
+      color: rgba(255,255,255,0.55);
+      font-size: 0.78rem;
+    }
+
+    /* ─── WHY ─── */
+    #why { background: var(--gray-light); }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      max-width: 900px;
+    }
+
+    .why-card {
+      background: var(--white);
+      padding: 1.8rem 1.6rem;
+      border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    }
+
+    .why-icon {
+      font-size: 1.8rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .why-card h4 {
+      font-size: 0.97rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.5rem;
+    }
+
+    .why-card p {
+      font-size: 0.84rem;
+      color: var(--gray);
+    }
+
+    /* ─── CONTACT ─── */
+    #contact { background: var(--white); }
+
+    .contact-wrap {
+      max-width: 600px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--navy);
+      letter-spacing: 0.04em;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      border: 1.5px solid #d1d5db;
+      border-radius: 8px;
+      padding: 0.7rem 1rem;
+      font-size: 0.93rem;
+      font-family: inherit;
+      color: var(--text);
+      transition: border-color 0.2s;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--blue);
+    }
+
+    .form-group textarea { resize: vertical; min-height: 120px; }
+
+    .form-submit {
+      background: var(--navy);
+      color: var(--white);
+      border: none;
+      padding: 0.95rem 3rem;
+      border-radius: 30px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+      letter-spacing: 0.06em;
+    }
+
+    .form-submit:hover {
+      background: var(--blue);
+      transform: translateY(-2px);
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--navy);
+      color: rgba(255,255,255,0.55);
+      text-align: center;
+      padding: 2.5rem 5%;
+      font-size: 0.82rem;
+    }
+
+    footer .footer-logo {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .form-row { grid-template-columns: 1fr; }
+      .flow-step:not(:last-child)::after { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">Korea<span>Bridge</span></a>
+  <ul class="nav-links">
+    <li><a href="#who">対象の方</a></li>
+    <li><a href="#services">サービス</a></li>
+    <li><a href="#flow">ご利用の流れ</a></li>
+    <li><a href="#why">選ばれる理由</a></li>
+    <li><a href="#contact" class="nav-cta">無料相談</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-content">
+    <div class="hero-badge">JAPAN × KOREA BUSINESS BRIDGE</div>
+    <h1 class="hero-title">
+      韓国ビジネスを、<br>
+      あなたの<em>次のステージ</em>へ。
+    </h1>
+    <p class="hero-sub">
+      韓国進出・仕入れ・起業・移住まで。<br>
+      個人から法人まで、韓国とのビジネスをトータルサポートします。
+    </p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">無料相談を予約する</a>
+      <a href="#services" class="btn-outline">サービスを見る</a>
+    </div>
+  </div>
+</section>
+
+<!-- WHO -->
+<section id="who">
+  <p class="section-label">対象の方</p>
+  <h2 class="section-title">こんな方をサポートします</h2>
+  <p class="section-desc">韓国とのビジネスに興味がある方なら、経験・規模を問わずお気軽にご相談ください。</p>
+  <div class="who-grid">
+    <div class="who-card">
+      <strong>企業・法人</strong>
+      韓国市場への進出を検討している日本企業の担当者
+    </div>
+    <div class="who-card">
+      <strong>企業・法人</strong>
+      韓国製品の輸入・輸出でコスト削減や新規取引先を探している方
+    </div>
+    <div class="who-card">
+      <strong>個人・副業</strong>
+      韓国好きを活かして起業・副業を始めたい方
+    </div>
+    <div class="who-card">
+      <strong>個人・移住</strong>
+      韓国移住や現地でのビジネスを真剣に考えている方
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <p class="section-label">サービス</p>
+  <h2 class="section-title">提供サービス一覧</h2>
+  <p class="section-desc">B2B・B2C、それぞれのニーズに合わせたサービスをご用意しています。</p>
+
+  <div class="services-tabs">
+    <button class="tab-btn active" onclick="switchTab('b2b', this)">B2B 企業向け</button>
+    <button class="tab-btn" onclick="switchTab('b2c', this)">B2C 個人向け</button>
+  </div>
+
+  <!-- B2B -->
+  <div id="tab-b2b" class="tab-content active">
+    <div class="service-card">
+      <div class="service-icon">🏢</div>
+      <h3>韓国進出コンサルティング</h3>
+      <p>韓国市場への参入戦略立案から、現地法人設立・パートナー探しまでをサポート。初めての海外進出でも安心してお任せください。</p>
+      <span class="service-tag">市場調査 / 戦略立案 / 現地対応</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🚢</div>
+      <h3>貿易サポート（輸出入）</h3>
+      <p>韓国との輸出入における書類対応・通関・物流手配をサポート。初回取引から継続的なサプライチェーン構築まで対応します。</p>
+      <span class="service-tag">輸出 / 輸入 / 通関 / 物流</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">👥</div>
+      <h3>現地スタッフ採用支援</h3>
+      <p>韓国現地での採用活動をサポート。求人票の韓国語対応から面接同席・採用条件のアドバイスまで、現地目線でお手伝いします。</p>
+      <span class="service-tag">求人 / 面接サポート / 労務相談</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🤝</div>
+      <h3>韓国企業との取引仲介</h3>
+      <p>韓国の信頼できるメーカー・卸業者・代理店とのマッチングを支援。言語・文化の壁を越えて、スムーズな商談をサポートします。</p>
+      <span class="service-tag">マッチング / 通訳 / 商談同席</span>
+    </div>
+  </div>
+
+  <!-- B2C -->
+  <div id="tab-b2c" class="tab-content">
+    <div class="service-card">
+      <div class="service-icon">🚀</div>
+      <h3>韓国ビジネス起業サポート</h3>
+      <p>韓国仕入れ・ネットショップ開業・現地起業など、韓国好きを活かしたビジネスの立ち上げを0から一緒に考えます。</p>
+      <span class="service-tag">起業相談 / 仕入れ同行 / ショップ開業</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">💬</div>
+      <h3>韓国語翻訳・通訳</h3>
+      <p>ビジネス文書・契約書・メール対応の翻訳から、商談・面接の通訳まで対応。正確かつ自然なニュアンスで橋渡しします。</p>
+      <span class="service-tag">文書翻訳 / オンライン通訳 / 商談同席</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🏠</div>
+      <h3>韓国移住・生活サポート</h3>
+      <p>韓国移住に向けたビザ相談・物件探し・生活インフラ整備まで、移住後の生活が安心してスタートできるようサポートします。</p>
+      <span class="service-tag">ビザ相談 / 物件探し / 生活サポート</span>
+    </div>
+  </div>
+</section>
+
+<!-- FLOW -->
+<section id="flow">
+  <p class="section-label">ご利用の流れ</p>
+  <h2 class="section-title">シンプルな4ステップ</h2>
+  <p class="section-desc">まずは無料相談から。お気軽にご連絡ください。</p>
+  <div class="flow-steps">
+    <div class="flow-step">
+      <div class="flow-num">1</div>
+      <h4>無料相談</h4>
+      <p>フォームまたはLINEでお問い合わせ</p>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">2</div>
+      <h4>ヒアリング</h4>
+      <p>ZOOMまたは対面でご要望をお聞きします</p>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">3</div>
+      <h4>プラン提案</h4>
+      <p>最適なサービス内容と料金をご提案</p>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">4</div>
+      <h4>サポート開始</h4>
+      <p>ご契約後、すぐにサポートをスタート</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section id="why">
+  <p class="section-label">選ばれる理由</p>
+  <h2 class="section-title">KoreaBridgeが選ばれる4つの理由</h2>
+  <p class="section-desc">韓国ビジネスの現場を知るからこそできる、実践的なサポートを提供します。</p>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">🇰🇷</div>
+      <h4>韓国現地ネットワーク</h4>
+      <p>現地のビジネスパートナー・仕入れ先・行政窓口との繋がりを活かしたサポートが可能です。</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🗣️</div>
+      <h4>日韓バイリンガル対応</h4>
+      <p>日本語・韓国語どちらでも対応。言語の壁を感じさせないスムーズなコミュニケーションを実現します。</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🎯</div>
+      <h4>個人・法人どちらも対応</h4>
+      <p>副業を始めたい個人から、韓国進出を目指す中小企業まで、規模を問わずフレキシブルに対応します。</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">💡</div>
+      <h4>まず相談、無料で</h4>
+      <p>初回相談は無料。「まだ迷っている」段階でも歓迎です。一緒に最適なプランを考えましょう。</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label">お問い合わせ</p>
+  <h2 class="section-title">まずは無料相談から</h2>
+  <p class="section-desc">どんな小さなご質問でも構いません。お気軽にご連絡ください。</p>
+  <div class="contact-wrap">
+    <form onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label>お名前 *</label>
+          <input type="text" placeholder="山田 太郎" required>
+        </div>
+        <div class="form-group">
+          <label>会社名（任意）</label>
+          <input type="text" placeholder="株式会社〇〇">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>メールアドレス *</label>
+        <input type="email" placeholder="your@email.com" required>
+      </div>
+      <div class="form-group">
+        <label>ご興味のあるサービス</label>
+        <select>
+          <option value="">選択してください</option>
+          <optgroup label="B2B 企業向け">
+            <option>韓国進出コンサルティング</option>
+            <option>貿易サポート（輸出入）</option>
+            <option>現地スタッフ採用支援</option>
+            <option>韓国企業との取引仲介</option>
+          </optgroup>
+          <optgroup label="B2C 個人向け">
+            <option>韓国ビジネス起業サポート</option>
+            <option>韓国語翻訳・通訳</option>
+            <option>韓国移住・生活サポート</option>
+          </optgroup>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>ご相談内容</label>
+        <textarea placeholder="現在の状況やご要望をお気軽にお書きください。"></textarea>
+      </div>
+      <button type="submit" class="form-submit">送信する →</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">KoreaBridge</div>
+  <p>韓国ビジネスサポート | 日本全国・オンライン対応</p>
+  <p style="margin-top:0.5rem;">© 2025 KoreaBridge. All rights reserved.</p>
+</footer>
+
+<script>
+  function switchTab(id, btn) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    alert('お問い合わせありがとうございます！\n近日中にご連絡いたします。');
+    e.target.reset();
+  }
+</script>
+
+</body>
+</html>
